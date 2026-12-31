@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ถึงกอญ่า | Happy New Year 2027 ☁️🩵</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Mali -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --sky-bg: #E3F4FF;
+      --baby-blue: #89CFF0;
+      --sky-deep: #4A9FD8;
+      --cloud-white: #FFFFFF;
+      --pastel-pink: #FFB6C1;
+      --text-main: #3C566E;
+      --text-soft: #6C8AA3;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Mali', cursive, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      overflow: hidden;
+      background: linear-gradient(160deg, #CFEBFF 0%, #E3F4FF 45%, #F8FCFF 75%, #FFEAF0 100%);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* พื้นหลังก้อนเมฆและดาวลอย */
+    .floating-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .cloud-drift {
+      position: absolute;
+      opacity: 0.78;
+      animation: drift linear infinite;
+    }
+    @keyframes drift {
+      0% { transform: translateX(-160px); }
+      100% { transform: translateX(calc(100vw + 160px)); }
+    }
+    .float-item {
+      position: absolute;
+      bottom: -40px;
+      font-size: 1.25rem;
+      opacity: 0.55;
+      animation: floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.6; }
+      85% { opacity: 0.6; }
+      100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* กล่องการ์ดหลักธีมเมฆ */
+    .app-card {
+      position: relative;
+      z-index: 10;
+      width: 92vw;
+      max-width: 410px;
+      min-height: 550px;
+      max-height: 88dvh;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 3px solid #D4EEFF;
+      border-radius: 32px;
+      box-shadow: 0 22px 50px rgba(74, 159, 216, 0.2), 0 4px 0 #CFEBFF;
+      padding: 26px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow-y: auto;
+      transition: all 0.4s ease;
+    }
+
+    /* ซ่อน/แสดงแต่ละฉาก */
+    .scene {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      animation: fadeInScale 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .scene.active {
+      display: flex;
+    }
+    @keyframes fadeInScale {
+      from { opacity: 0; transform: translateY(16px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* แอนิเมชันดุ๊กดิ๊ก */
+    .wiggle {
+      animation: wiggleAnim 2.4s ease-in-out infinite;
+    }
+    @keyframes wiggleAnim {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-6px) rotate(3deg); }
+    }
+
+    /* ปุ่มหลักโทนฟ้าชินาม่อน */
+    .btn-primary {
+      background: linear-gradient(135deg, #62B9F0 0%, #89CFF0 100%);
+      color: #FFFFFF;
+      border: 2px solid #FFFFFF;
+      border-radius: 999px;
+      padding: 13px 26px;
+      font-size: 1rem;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(74, 159, 216, 0.32);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-primary:active {
+      transform: scale(0.95);
+    }
+
+    .btn-secondary {
+      background: #F0F8FF;
+      color: #5C83A3;
+      border: 2px solid #CBE7FF;
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-secondary:active {
+      transform: scale(0.95);
+    }
+
+    /* ฉากที่ 2: การ์ดปฏิทินแบบพลิก 3D */
+    .calendar-wrap {
+      perspective: 1000px;
+      width: 232px;
+      height: 252px;
+      margin: 14px auto 18px;
+      cursor: pointer;
+    }
+    .calendar-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .calendar-inner.flipped {
+      transform: rotateY(180deg);
+    }
+    .calendar-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 26px;
+      background: #FFFFFF;
+      box-shadow: 0 14px 30px rgba(74, 159, 216, 0.16);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border: 2.5px solid #CBE7FF;
+    }
+    .calendar-back {
+      transform: rotateY(180deg);
+      border-color: #FFB6C1;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F0F9FF 60%, #FFF2F6 100%);
+    }
+    .cal-header {
+      padding: 14px 10px;
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+    }
+    .cal-rings {
+      display: flex;
+      justify-content: space-around;
+      padding: 0 36px;
+      margin-top: -8px;
+    }
+    .cal-ring {
+      width: 12px;
+      height: 18px;
+      background: #DCEEFF;
+      border-radius: 6px;
+      border: 2px solid #FFFFFF;
+    }
+    .cal-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+    }
+    .cal-day {
+      font-size: 4.5rem;
+      font-weight: 700;
+      line-height: 1;
+      color: #4A9FD8;
+    }
+
+    /* ฉากที่ 3: Canvas ขูดหัวใจ */
+    .scratch-box {
+      position: relative;
+      width: 276px;
+      height: 250px;
+      margin: 12px auto;
+      border-radius: 26px;
+      background: linear-gradient(145deg, #F0F9FF 0%, #FFFFFF 55%, #FFF2F6 100%);
+      border: 2.5px dashed #89CFF0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 4px 14px rgba(137, 207, 240, 0.22);
+    }
+    .scratch-secret {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 16px;
+      text-align: center;
+      z-index: 1;
+    }
+    #scratchCanvas {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    /* ฉากที่ 4: ปุ่มเปิดความในใจ & จดหมาย */
+    .popper-btn {
+      background: linear-gradient(145deg, #F0F9FF 0%, #FFFFFF 100%);
+      border: 3px solid #A8DCFF;
+      border-radius: 50%;
+      width: 128px;
+      height: 128px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 10px auto;
+      cursor: pointer;
+      box-shadow: 0 14px 30px rgba(74, 159, 216, 0.24);
+      transition: transform 0.2s ease;
+    }
+    .popper-btn:hover { transform: scale(1.06); }
+    .popper-btn:active { transform: scale(0.92); }
+
+    .letter-paper {
+      width: 100%;
+      background: #FFFFFF;
+      border: 2.5px solid #CBE7FF;
+      border-radius: 24px;
+      padding: 20px 18px;
+      box-shadow: 0 12px 28px rgba(74, 159, 216, 0.16);
+      text-align: left;
+      position: relative;
+      background-image: repeating-linear-gradient(
+        transparent,
+        transparent 31px,
+        #EBF6FF 32px
+      );
+      line-height: 32px;
+      animation: letterPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    @keyframes letterPop {
+      from { opacity: 0; transform: translateY(28px) scale(0.9); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* แกลเลอรีกรอบรูปโพลารอยด์ความทรงจำ */
+    .polaroid-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      width: 100%;
+      margin-top: 14px;
+    }
+    .polaroid-card {
+      background: #FFFFFF;
+      border: 2px solid #D4EEFF;
+      border-radius: 14px;
+      padding: 6px 6px 10px;
+      box-shadow: 0 6px 14px rgba(74, 159, 216, 0.14);
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .polaroid-card:nth-child(1) { transform: rotate(-2.5deg); }
+    .polaroid-card:nth-child(2) { transform: rotate(1.5deg) translateY(-3px); }
+    .polaroid-card:nth-child(3) { transform: rotate(2.5deg); }
+    .polaroid-card:hover,
+    .polaroid-card:active {
+      transform: rotate(0deg) scale(1.06);
+      box-shadow: 0 10px 20px rgba(74, 159, 216, 0.22);
+      z-index: 5;
+    }
+    .polaroid-img-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 10px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #F0F9FF 0%, #FFEAF0 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .polaroid-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .polaroid-caption {
+      font-size: 0.64rem;
+      line-height: 1.25;
+      font-weight: 600;
+      color: #4A9FD8;
+      margin-top: 6px;
+      word-break: break-word;
+    }
+    .polaroid-input {
+      display: none;
+    }
+
+    /* Canvas พลุและกระดาษสีโปรยเต็มจอ */
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 30;
+    }
+
+    /* ปุ่มเปิด/ปิดเสียงมุมขวาบน */
+    .sound-toggle {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(8px);
+      border: 2px solid #CBE7FF;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #4A9FD8;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(74, 159, 216, 0.15);
+      cursor: pointer;
+    }
+
+    /* จุดบอกขั้นตอนด้านบน */
+    .step-dots {
+      position: fixed;
+      top: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      z-index: 25;
+    }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(137, 207, 240, 0.45);
+      transition: all 0.3s ease;
+    }
+    .dot.active {
+      width: 26px;
+      background: #4A9FD8;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- พื้นหลังก้อนเมฆและดาวลอย -->
+  <div class="floating-bg" id="floatingBg"></div>
+
+  <!-- Canvas สำหรับพลุและกระดาษสี -->
+  <canvas id="fxCanvas"></canvas>
+
+  <!-- ปุ่มเปิด/ปิดเสียงเอฟเฟกต์ (อุ้งตีนแมว SVG) -->
+  <button class="sound-toggle" id="soundToggle" type="button" aria-label="เปิดปิดเสียง">
+    <span id="soundIcon" class="flex items-center justify-center">
+      <svg width="22" height="22" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="16" cy="20.5" rx="7.5" ry="6" fill="#FFB6C1" stroke="#4A9FD8" stroke-width="2"/>
+        <ellipse cx="8" cy="13.5" rx="3" ry="3.8" transform="rotate(-18 8 13.5)" fill="#FFB6C1" stroke="#4A9FD8" stroke-width="1.8"/>
+        <ellipse cx="13" cy="9.5" rx="2.8" ry="3.8" transform="rotate(-6 13 9.5)" fill="#FFB6C1" stroke="#4A9FD8" stroke-width="1.8"/>
+        <ellipse cx="19" cy="9.5" rx="2.8" ry="3.8" transform="rotate(6 19 9.5)" fill="#FFB6C1" stroke="#4A9FD8" stroke-width="1.8"/>
+        <ellipse cx="24" cy="13.5" rx="3" ry="3.8" transform="rotate(18 24 13.5)" fill="#FFB6C1" stroke="#4A9FD8" stroke-width="1.8"/>
+      </svg>
+    </span>
+    <span id="soundText">เสียงเปิด</span>
+  </button>
+
+  <!-- การ์ดหลัก -->
+  <main class="app-card">
+
+    <!-- ==================== ฉากที่ 1: ง้อ / ขอโอกาส ==================== -->
+    <section class="scene active" id="scene1">
+      <div class="text-xs font-bold tracking-wider uppercase text-sky-500 mb-1">
+        Cinnamoroll's Little Request ☁️
+      </div>
+
+      <!-- มาสคอตลูกหมาหูนุ่มสไตล์ชินาม่อนโรล SVG -->
+      <div class="relative my-2 wiggle select-none" aria-hidden="true">
+        <svg width="146" height="106" viewBox="0 0 180 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- หูซ้ายยาวนุ่ม -->
+          <path d="M55 62 C32 62, 6 70, 8 88 C10 104, 34 102, 54 88 Z" fill="#FFFFFF" stroke="#89CFF0" stroke-width="3.5" stroke-linejoin="round"/>
+          <!-- หูขวายาวนุ่ม -->
+          <path d="M125 62 C148 62, 174 70, 172 88 C170 104, 146 102, 126 88 Z" fill="#FFFFFF" stroke="#89CFF0" stroke-width="3.5" stroke-linejoin="round"/>
+          <!-- โบว์สีฟ้าอ่อนด้านบน -->
+          <path d="M90 36 C78 24, 68 30, 74 42 C78 48, 86 44, 90 39 Z" fill="#89CFF0" stroke="#4A9FD8" stroke-width="2.5"/>
+          <path d="M90 36 C102 24, 112 30, 106 42 C102 48, 94 44, 90 39 Z" fill="#89CFF0" stroke="#4A9FD8" stroke-width="2.5"/>
+          <circle cx="90" cy="37.5" r="4.5" fill="#FFB6C1" stroke="#4A9FD8" stroke-width="2"/>
+          <!-- ใบหน้ารูปเมฆ -->
+          <ellipse cx="90" cy="72" rx="44" ry="34" fill="#FFFFFF" stroke="#89CFF0" stroke-width="3.5"/>
+          <!-- ตาฟ้ากลมโต -->
+          <ellipse cx="70" cy="71" rx="5" ry="6.2" fill="#4A9FD8"/>
+          <circle cx="71.8" cy="68.5" r="2" fill="#FFFFFF"/>
+          <ellipse cx="110" cy="71" rx="5" ry="6.2" fill="#4A9FD8"/>
+          <circle cx="111.8" cy="68.5" r="2" fill="#FFFFFF"/>
+          <!-- แก้มชมพูพาสเทล -->
+          <ellipse cx="58" cy="80" rx="8" ry="5" fill="#FFB6C1" opacity="0.75"/>
+          <ellipse cx="122" cy="80" rx="8" ry="5" fill="#FFB6C1" opacity="0.75"/>
+          <!-- ปากยิ้มอ้อน -->
+          <path d="M84 78 Q90 84 96 78" stroke="#4A9FD8" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+          <!-- ดาววิบวับข้างๆ -->
+          <path d="M28 40 L31 46 L37 49 L31 52 L28 58 L25 52 L19 49 L25 46 Z" fill="#FFB6C1"/>
+          <path d="M150 32 L152.5 37 L157.5 39.5 L152.5 42 L150 47 L147.5 42 L142.5 39.5 L147.5 37 Z" fill="#89CFF0"/>
+        </svg>
+      </div>
+
+      <h1 class="text-2xl font-bold text-[#3B8CC4] mt-1 mb-2">
+        กอญ่า เค้ารักอ้วนนะะ
+      </h1>
+
+      <p class="text-sm sm:text-[15px] leading-relaxed text-[#58768F] mb-5 px-2" id="pleadMessage">
+        ขอโทษที่ผ่านมา ทำให้กอญ่าเสียใจตลอด
+        แต่เค้าสัญญาถ้าให้โอกาสเค้า
+        จะทำให้ดีที่สุดเท่าที่คนๆนึงจะทำได้
+      </p>
+
+      <div class="flex flex-col items-center justify-center gap-3 w-full mt-1">
+        <button id="btnForgive" type="button" class="btn-primary w-full max-w-[260px] transition-all duration-200">
+          ให้โอกาสฟุจิ 🤍
+        </button>
+        <button id="btnStillMad" type="button" class="btn-secondary transition-all duration-200">
+          ขอดูอีกนิด
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== ฉากที่ 2: ปฏิทินปีใหม่ 2027 ==================== -->
+    <section class="scene" id="scene2">
+      <div class="text-xs font-bold tracking-wider uppercase text-sky-500 mb-1">
+        Countdown To 2027 ✨
+      </div>
+      <h2 class="text-xl font-bold text-[#3B8CC4] mb-1" id="calTitle">
+        มีอะไรอยากให้ดู...
+      </h2>
+      <p class="text-xs text-[#6C8AA3] mb-2" id="calSubtitle">
+        แตะที่ปฏิทินเพื่อเปลี่ยนเป็นปีใหม่เลยนะ
+      </p>
+
+      <!-- การ์ดปฏิทิน 3D -->
+      <div class="calendar-wrap" id="calendarCard" role="button" tabindex="0" aria-label="แตะเพื่อเปลี่ยนหน้าปฏิทิน">
+        <div class="calendar-inner" id="calendarInner">
+          <!-- ด้านหน้า: 31 ธ.ค. 2026 -->
+          <div class="calendar-face">
+            <div class="cal-header bg-[#7AC5F5]">ธันวาคม 2026</div>
+            <div class="cal-rings">
+              <div class="cal-ring"></div>
+              <div class="cal-ring"></div>
+              <div class="cal-ring"></div>
+            </div>
+            <div class="cal-body">
+              <div class="cal-day">31</div>
+              <div class="text-sm font-semibold text-[#4A9FD8] mt-2">31 ธ.ค. 2026</div>
+              <div class="text-xs text-[#6C8AA3] mt-1">วันสุดท้ายของปีแล้วนะ ☁️</div>
+            </div>
+          </div>
+          <!-- ด้านหลัง: 1 ม.ค. 2027 -->
+          <div class="calendar-face calendar-back">
+            <div class="cal-header bg-gradient-to-r from-[#89CFF0] to-[#FFB6C1]">มกราคม 2027</div>
+            <div class="cal-rings">
+              <div class="cal-ring"></div>
+              <div class="cal-ring"></div>
+              <div class="cal-ring"></div>
+            </div>
+            <div class="cal-body">
+              <div class="cal-day text-[#FF8FA3]">1</div>
+              <div class="text-sm font-bold text-[#3B8CC4] mt-2">Happy New Year 2027 ✨</div>
+              <div class="text-xs text-[#6C8AA3] mt-1">สวัสดีปีใหม่นะกอญ่า 🩵</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button id="btnFlipHint" type="button" class="btn-secondary mt-2">
+        แตะเพื่อเปลี่ยนเป็นปีใหม่ 👆
+      </button>
+
+      <button id="btnToScene3" type="button" class="btn-primary mt-3 hidden w-full max-w-[240px]">
+        ไปต่อเลย ☁️
+      </button>
+    </section>
+
+    <!-- ==================== ฉากที่ 3: ขูดหัวใจ ==================== -->
+    <section class="scene" id="scene3">
+      <div class="text-xs font-bold tracking-wider uppercase text-sky-500 mb-1">
+        SECRET HEART 🩵
+      </div>
+      <h2 class="text-xl font-bold text-[#3B8CC4] mb-1">
+        ลองใช้นิ้วขูดหัวใจดูสิ
+      </h2>
+      <p class="text-xs text-[#6C8AA3] mb-2">
+        ขูดชั้นสีฟ้าอ่อนออกให้เห็นข้อความที่ซ่อนไว้นะ
+      </p>
+
+      <div class="scratch-box">
+        <!-- ข้อความลับด้านหลัง -->
+        <div class="scratch-secret">
+          <div class="text-3xl mb-1.5">🩵</div>
+          <p class="text-[14px] font-bold text-[#3B8CC4] leading-snug">
+            เค้ารักเองนะ
+          </p>
+          <p class="text-[13px] font-semibold text-[#58768F] leading-relaxed mt-1">
+            กลับมาเป็นเหมือนเดิมได้มั้ยย<br />
+            ปีใหม่แล้วนะครับบบ<br />
+            คิดถึงบรรยากาสเดิมๆๆ แต่จะรักมากขึ้น<br />
+            <span class="text-[#E06C88] font-bold">ให้โอกาศฟุจินะ</span>
+          </p>
+        </div>
+        <!-- ชั้นสำหรับขูด -->
+        <canvas id="scratchCanvas" width="276" height="250"></canvas>
+      </div>
+
+      <!-- แถบแสดงเปอร์เซ็นต์การขูดโทนฟ้าชินาม่อน -->
+      <div class="w-[248px] bg-[#E3F4FF] rounded-full h-3 mt-2 overflow-hidden border border-[#CBE7FF]">
+        <div id="scratchProgress" class="bg-gradient-to-r from-[#89CFF0] via-[#62B9F0] to-[#FFB6C1] h-full rounded-full transition-all duration-150" style="width: 0%"></div>
+      </div>
+      <p id="scratchPercentText" class="text-xs font-medium text-[#6C8AA3] mt-1.5">ขูดไปแล้ว 0%</p>
+
+      <button id="btnToScene4" type="button" class="btn-primary mt-4 hidden w-full max-w-[260px]">
+        ไปดูของขวัญชิ้นสุดท้าย 🎁
+      </button>
+    </section>
+
+    <!-- ==================== ฉากที่ 4: กดดูความในใจฟุจิสิ ==================== -->
+    <section class="scene" id="scene4">
+      <!-- ส่วนก่อนเปิดจดหมาย -->
+      <div id="popperStage" class="flex flex-col items-center w-full">
+        <div class="text-xs font-bold tracking-wider uppercase text-sky-500 mb-1">
+          Final Surprise ☁️
+        </div>
+        <h2 class="text-xl font-bold text-[#3B8CC4] mb-2">
+          กดดูความในใจฟุจิสิ
+        </h2>
+        <p class="text-xs text-[#6C8AA3] mb-4">
+          มีจดหมายปีใหม่ฉบับพิเศษรออยู่ด้านใน
+        </p>
+
+        <button id="btnPopper" type="button" class="popper-btn wiggle" aria-label="กดเปิดความในใจฟุจิ">
+          <svg width="68" height="68" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="22" width="60" height="40" rx="10" fill="#FFFFFF" stroke="#4A9FD8" stroke-width="3.5"/>
+            <path d="M12 26 L40 46 L68 26" stroke="#89CFF0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M40 43 C36 37, 29 39, 32 45 C34 48, 38 51, 40 53 C42 51, 46 48, 48 45 C51 39, 44 37, 40 43 Z" fill="#FFB6C1"/>
+          </svg>
+        </button>
+
+        <span class="text-xs font-bold text-[#4A9FD8] mt-3 animate-bounce">
+          แตะที่ 🎉 ด้านบนเพื่อเปิด
+        </span>
+      </div>
+
+      <!-- ส่วนหลังเปิดจดหมาย -->
+      <div id="letterStage" class="hidden w-full flex-col items-center">
+        <div class="text-xs font-bold tracking-wider uppercase text-sky-500 mb-2">
+          Happy New Year 2027 ☁️🩵
+        </div>
+
+        <div class="letter-paper">
+          <div class="flex items-center justify-center gap-2 mb-1">
+            <span class="text-xl">☁️</span>
+            <span class="text-2xl">💌</span>
+            <span class="text-xl">🩵</span>
+          </div>
+          <p class="text-[14px] sm:text-[15px] font-medium text-[#3C566E] whitespace-pre-line">กอญ่า เค้ารักอ้วนนะะ
+ขอโทษที่ผ่านมา ทำให้กอญ่าเสียใจตลอด
+แต่เค้าสัญญาถ้าให้โอกาสเค้า
+จะทำให้ดีที่สุดเท่าที่คนๆนึงจะทำได้
+เค้ารักเองนะ ต่อให้ไม่กลับเป็นเหมือนเดิม ก็ไม่เป็นไร
+ขอให้มีความสุขนะ แฮปปี้นิวเยียร 2027 ☁️🩵</p>
+          <div class="text-right text-xs font-bold text-[#4A9FD8] mt-3">
+            — จากฟุจิที่รักกอญ่าที่สุด —
+          </div>
+        </div>
+
+        <!-- แกลเลอรีกรอบรูปโพลารอยด์ความทรงจำ (แตะที่รูปเพื่อลองอัปโหลดรูปจริงดูใน Preview ได้) -->
+        <div class="w-full mt-3">
+          <div class="text-[11px] font-bold text-[#4A9FD8] mb-1">
+            ✨ ความทรงจำของเรา (แตะที่กรอบเพื่อใส่รูปจริงได้) ✨
+          </div>
+          <div class="polaroid-grid">
+            <!-- รูปที่ 1: แทนที่ src="photo1.jpg" ด้วยไฟล์รูปตู้สติ๊กเกอร์ Happy New Year 2027 ของคุณ -->
+            <label class="polaroid-card" for="uploadPhoto1">
+              <div class="polaroid-img-wrap">
+                <img
+                  id="previewPhoto1"
+                  src="photo1.jpg"
+                  alt="รูปคู่ Happy New Year 2027"
+                  onerror="this.src='https://placehold.co/240x300/E3F4FF/4A9FD8?text=Photo+1'"
+                />
+              </div>
+              <span class="polaroid-caption">รูปคู่ Happy New Year 2027</span>
+              <input class="polaroid-input" id="uploadPhoto1" type="file" accept="image/*" />
+            </label>
+
+            <!-- รูปที่ 2: แทนที่ src="photo2.jpg" ด้วยไฟล์รูปของขวัญ (แคร์แบร์ม่วง ฟิกเกอร์ชินาม่อน & การ์ดครบรอบ) -->
+            <label class="polaroid-card" for="uploadPhoto2">
+              <div class="polaroid-img-wrap">
+                <img
+                  id="previewPhoto2"
+                  src="photo2.jpg"
+                  alt="ของขวัญที่กอญ่าให้"
+                  onerror="this.src='https://placehold.co/240x300/F3E8FF/7E57C2?text=Photo+2'"
+                />
+              </div>
+              <span class="polaroid-caption">ของขวัญที่กอญ่าให้ (ฟิกเกอร์ชินาม่อน &amp; การ์ดครบรอบ)</span>
+              <input class="polaroid-input" id="uploadPhoto2" type="file" accept="image/*" />
+            </label>
+
+            <!-- รูปที่ 3: แทนที่ src="photo3.jpg" ด้วยไฟล์รูปเซลฟี่น่ารักที่โรงหนัง -->
+            <label class="polaroid-card" for="uploadPhoto3">
+              <div class="polaroid-img-wrap">
+                <img
+                  id="previewPhoto3"
+                  src="photo3.jpg"
+                  alt="โมเมนต์น่ารักของเรา"
+                  onerror="this.src='https://placehold.co/240x300/FFEAF0/E06C88?text=Photo+3'"
+                />
+              </div>
+              <span class="polaroid-caption">โมเมนต์น่ารักของเรา</span>
+              <input class="polaroid-input" id="uploadPhoto3" type="file" accept="image/*" />
+            </label>
+          </div>
+        </div>
+
+        <button id="btnReplay" type="button" class="btn-secondary mt-5 flex items-center gap-2">
+          เล่นใหม่อีกครั้ง ↺
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* =========================================
+       1) ระบบเสียงเอฟเฟกต์ (Web Audio API)
+       ========================================= */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration = 0.14, type = 'sine', volume = 0.11, delay = 0) {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+        gain.gain.setValueAtTime(0.001, ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(volume, ctx.currentTime + delay + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + delay);
+        osc.stop(ctx.currentTime + delay + duration + 0.02);
+      } catch (e) {}
+    }
+
+    function playClickSound() {
+      // เสียงนุ่มๆ เหมือนกดอุ้งตีนแมว "ป๊อก/แปะ"
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(340, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(160, ctx.currentTime + 0.08);
+        gain.gain.setValueAtTime(0.001, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.18, ctx.currentTime + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.09);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime);
+        osc.stop(ctx.currentTime + 0.1);
+      } catch (e) {}
+    }
+
+    function playSuccessChime() {
+      playTone(523.25, 0.18, 'triangle', 0.12, 0);
+      playTone(659.25, 0.18, 'triangle', 0.12, 0.08);
+      playTone(783.99, 0.25, 'triangle', 0.12, 0.16);
+      playTone(1046.5, 0.36, 'triangle', 0.11, 0.25);
+    }
+
+    function playPopSound() {
+      playTone(220, 0.08, 'triangle', 0.14, 0);
+      playTone(460, 0.12, 'sine', 0.12, 0.04);
+      playTone(880, 0.22, 'triangle', 0.1, 0.09);
+    }
+
+    function playScratchTick() {
+      if (Math.random() < 0.2) {
+        playTone(900 + Math.random() * 500, 0.03, 'sine', 0.025);
+      }
+    }
+
+    function playBoopSound() {
+      playTone(280, 0.11, 'sine', 0.09);
+      playTone(230, 0.14, 'sine', 0.07, 0.06);
+    }
+
+    const soundToggle = document.getElementById('soundToggle');
+    const soundIcon = document.getElementById('soundIcon');
+    const soundText = document.getElementById('soundText');
+
+    const pawOnSVG = `<svg width="22" height="22" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="16" cy="20.5" rx="7.5" ry="6" fill="#FFB6C1" stroke="#4A9FD8" stroke-width="2"/>
+      <ellipse cx="8" cy="13.5" rx="3" ry="3.8" transform="rotate(-18 8 13.5)" fill="#FFB6C1" stroke="#4A9FD8" stroke-width="1.8"/>
+      <ellipse cx="13" cy="9.5" rx="2.8" ry="3.8" transform="rotate(-6 13 9.5)" fill="#FFB6C1" stroke="#4A9FD8" stroke-width="1.8"/>
+      <ellipse cx="19" cy="9.5" rx="2.8" ry="3.8" transform="rotate(6 19 9.5)" fill="#FFB6C1" stroke="#4A9FD8" stroke-width="1.8"/>
+      <ellipse cx="24" cy="13.5" rx="3" ry="3.8" transform="rotate(18 24 13.5)" fill="#FFB6C1" stroke="#4A9FD8" stroke-width="1.8"/>
+    </svg>`;
+
+    const pawOffSVG = `<svg width="22" height="22" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="16" cy="20.5" rx="7.5" ry="6" fill="#E2E8F0" stroke="#94A3B8" stroke-width="2"/>
+      <ellipse cx="8" cy="13.5" rx="3" ry="3.8" transform="rotate(-18 8 13.5)" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.8"/>
+      <ellipse cx="13" cy="9.5" rx="2.8" ry="3.8" transform="rotate(-6 13 9.5)" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.8"/>
+      <ellipse cx="19" cy="9.5" rx="2.8" ry="3.8" transform="rotate(6 19 9.5)" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.8"/>
+      <ellipse cx="24" cy="13.5" rx="3" ry="3.8" transform="rotate(18 24 13.5)" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.8"/>
+      <line x1="6" y1="26" x2="26" y2="6" stroke="#64748B" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>`;
+
+    soundToggle.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      soundIcon.innerHTML = soundEnabled ? pawOnSVG : pawOffSVG;
+      soundText.textContent = soundEnabled ? 'เสียงเปิด' : 'เสียงปิด';
+      if (soundEnabled) playClickSound();
+    });
+
+    /* =========================================
+       2) พื้นหลังก้อนเมฆและดาวลอยสไตล์ชินาม่อนโรล
+       ========================================= */
+    const floatingBg = document.getElementById('floatingBg');
+
+    // ก้อนเมฆ SVG ลอยช้าๆ
+    const cloudConfigs = [
+      { top: '8%', scale: 0.9, dur: 28, delay: -4 },
+      { top: '26%', scale: 0.65, dur: 36, delay: -18 },
+      { top: '72%', scale: 1.05, dur: 32, delay: -10 },
+      { top: '86%', scale: 0.75, dur: 40, delay: -24 }
+    ];
+    cloudConfigs.forEach(cfg => {
+      const wrap = document.createElement('div');
+      wrap.className = 'cloud-drift';
+      wrap.style.top = cfg.top;
+      wrap.style.animationDuration = cfg.dur + 's';
+      wrap.style.animationDelay = cfg.delay + 's';
+      wrap.innerHTML = `<svg width="${120 * cfg.scale}" height="${54 * cfg.scale}" viewBox="0 0 120 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M22 46 H98 C108 46 115 39 115 31 C115 23 108 17 100 17 C98 8 90 2 80 2 C72 2 65 6 62 13 C58 10 53 8 47 8 C35 8 25 17 24 28 C16 28 9 34 9 40 C9 44 15 46 22 46 Z" fill="#FFFFFF"/>
+      </svg>`;
+      floatingBg.appendChild(wrap);
+    });
+
+    // ดาวและหัวใจสีฟ้า-ขาว-ชมพูลอยเบาๆ
+    const bgIcons = ['☁️', '🩵', '✨', '🤍', '⭐', '🌸'];
+    for (let i = 0; i < 14; i++) {
+      const el = document.createElement('div');
+      el.className = 'float-item';
+      el.textContent = bgIcons[i % bgIcons.length];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.animationDuration = (10 + Math.random() * 10) + 's';
+      el.style.animationDelay = (-Math.random() * 15) + 's';
+      el.style.fontSize = (0.9 + Math.random() * 0.8) + 'rem';
+      floatingBg.appendChild(el);
+    }
+
+    /* =========================================
+       3) จัดการการเปลี่ยนฉาก
+       ========================================= */
+    const scenes = ['scene1', 'scene2', 'scene3', 'scene4'];
+    const dots = document.querySelectorAll('#stepDots .dot');
+
+    function goToScene(index) {
+      scenes.forEach((id, idx) => {
+        document.getElementById(id).classList.toggle('active', idx === index);
+      });
+      dots.forEach((dot, idx) => {
+        dot.classList.toggle('active', idx === index);
+      });
+      if (index === 2) {
+        initScratchCanvas();
+      }
+    }
+
+    /* =========================================
+       4) Canvas พลุและกระดาษสี (Sky Blue, White, Gold, Pink)
+       ========================================= */
+    const fxCanvas = document.getElementById('fxCanvas');
+    const fxCtx = fxCanvas.getContext('2d');
+    let particles = [];
+    let fxRunning = false;
+
+    function resizeFxCanvas() {
+      fxCanvas.width = window.innerWidth;
+      fxCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeFxCanvas);
+    resizeFxCanvas();
+
+    function spawnFirework(x, y) {
+      const colors = ['#89CFF0', '#4A9FD8', '#FFFFFF', '#FFB6C1', '#FFE082', '#CFEBFF'];
+      const count = 44;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+        const speed = 2.4 + Math.random() * 5.2;
+        particles.push({
+          type: 'spark',
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          size: 2.5 + Math.random() * 3.2,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          alpha: 1,
+          decay: 0.014 + Math.random() * 0.012
+        });
+      }
+      startFxLoop();
+    }
+
+    function spawnConfettiBurst(count = 100) {
+      const colors = ['#89CFF0', '#4A9FD8', '#FFFFFF', '#FFB6C1', '#FFD166', '#D4EEFF'];
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          type: 'confetti',
+          x: window.innerWidth * 0.5 + (Math.random() - 0.5) * 90,
+          y: window.innerHeight * 0.46,
+          vx: (Math.random() - 0.5) * 14,
+          vy: -8 - Math.random() * 10,
+          w: 7 + Math.random() * 6,
+          h: 5 + Math.random() * 5,
+          rotation: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() - 0.5) * 0.25,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          alpha: 1,
+          decay: 0.0045 + Math.random() * 0.003
+        });
+      }
+      startFxLoop();
+    }
+
+    function startFxLoop() {
+      if (fxRunning) return;
+      fxRunning = true;
+      requestAnimationFrame(updateFx);
+    }
+
+    function updateFx() {
+      fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        if (p.type === 'spark') {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.06;
+          p.alpha -= p.decay;
+          if (p.alpha <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+          fxCtx.save();
+          fxCtx.globalAlpha = p.alpha;
+          fxCtx.fillStyle = p.color;
+          fxCtx.beginPath();
+          fxCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          fxCtx.fill();
+          fxCtx.restore();
+        } else {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.25;
+          p.vx *= 0.99;
+          p.rotation += p.rotSpeed;
+          p.alpha -= p.decay;
+          if (p.alpha <= 0 || p.y > fxCanvas.height + 30) {
+            particles.splice(i, 1);
+            continue;
+          }
+          fxCtx.save();
+          fxCtx.globalAlpha = Math.max(0, p.alpha);
+          fxCtx.translate(p.x, p.y);
+          fxCtx.rotate(p.rotation);
+          fxCtx.fillStyle = p.color;
+          fxCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          fxCtx.restore();
+        }
+      }
+
+      if (particles.length > 0) {
+        requestAnimationFrame(updateFx);
+      } else {
+        fxRunning = false;
+      }
+    }
+
+    /* =========================================
+       5) ฉากที่ 1: ปุ่ม "ให้โอกาสฟุจิ 🤍" & "ขอดูอีกนิด"
+       ========================================= */
+    const btnForgive = document.getElementById('btnForgive');
+    const btnStillMad = document.getElementById('btnStillMad');
+    const pleadMessage = document.getElementById('pleadMessage');
+
+    const madReplies = [
+      'โถ่... นะ ๆ อ้วนให้โอกาสฟุจิหน่อยนะ สัญญาจะทำตัวดี ๆ เลย ☁️',
+      'ฟุจิรู้ว่าผิดจริง ๆ ขอโทษจากใจเลยนะกอญ่า 🩵',
+      'กดให้โอกาสฟุจิเถอะนะ เดี๋ยวพาไปกินของอร่อยเลย 🍰',
+      'ปุ่มนี้เริ่มเล็กแล้วน้าา... ให้โอกาสฟุจิอีกสักครั้งนะ 🤍'
+    ];
+    let madClickCount = 0;
+
+    function dodgeButton() {
+      playBoopSound();
+      pleadMessage.textContent = madReplies[Math.min(madClickCount, madReplies.length - 1)];
+      madClickCount++;
+
+      const forgiveScale = Math.min(1 + madClickCount * 0.08, 1.32);
+      btnForgive.style.transform = `scale(${forgiveScale})`;
+
+      const madScale = Math.max(1 - madClickCount * 0.12, 0.56);
+      const offsetX = (Math.random() - 0.5) * 72;
+      const offsetY = (Math.random() - 0.5) * 20;
+      btnStillMad.style.transform = `translate(${offsetX}px, ${offsetY}px) scale(${madScale})`;
+    }
+
+    btnStillMad.addEventListener('click', dodgeButton);
+    btnStillMad.addEventListener('mouseenter', () => {
+      if (window.matchMedia('(hover: hover)').matches && madClickCount > 0) {
+        dodgeButton();
+      }
+    });
+
+    btnForgive.addEventListener('click', () => {
+      playSuccessChime();
+      spawnConfettiBurst(45);
+      goToScene(1);
+    });
+
+    /* =========================================
+       6) ฉากที่ 2: ปฏิทิน 31 ธ.ค. 2026 -> 1 ม.ค. 2027
+       ========================================= */
+    const calendarCard = document.getElementById('calendarCard');
+    const calendarInner = document.getElementById('calendarInner');
+    const btnFlipHint = document.getElementById('btnFlipHint');
+    const btnToScene3 = document.getElementById('btnToScene3');
+    const calTitle = document.getElementById('calTitle');
+    const calSubtitle = document.getElementById('calSubtitle');
+    let calendarFlipped = false;
+
+    function triggerCalendarFlip() {
+      if (calendarFlipped) return;
+      calendarFlipped = true;
+      calendarInner.classList.add('flipped');
+      playSuccessChime();
+
+      calTitle.textContent = 'Happy New Year 2027 ✨';
+      calSubtitle.textContent = 'ขอให้ปีใหม่นี้เป็นปีที่ดีของกอญ่านะ';
+      btnFlipHint.classList.add('hidden');
+      btnToScene3.classList.remove('hidden');
+
+      spawnFirework(window.innerWidth * 0.25, window.innerHeight * 0.28);
+      setTimeout(() => spawnFirework(window.innerWidth * 0.75, window.innerHeight * 0.24), 240);
+      setTimeout(() => spawnFirework(window.innerWidth * 0.5, window.innerHeight * 0.18), 500);
+    }
+
+    calendarCard.addEventListener('click', triggerCalendarFlip);
+    btnFlipHint.addEventListener('click', triggerCalendarFlip);
+
+    btnToScene3.addEventListener('click', () => {
+      playClickSound();
+      goToScene(2);
+    });
+
+    /* =========================================
+       7) ฉากที่ 3: Canvas ขูดหัวใจ (ฟ้าพาสเทลชินาม่อน)
+       ========================================= */
+    const scratchCanvas = document.getElementById('scratchCanvas');
+    const sCtx = scratchCanvas.getContext('2d');
+    const scratchProgress = document.getElementById('scratchProgress');
+    const scratchPercentText = document.getElementById('scratchPercentText');
+    const btnToScene4 = document.getElementById('btnToScene4');
+
+    let isScratching = false;
+    let heartRevealed = false;
+
+    function initScratchCanvas() {
+      heartRevealed = false;
+      btnToScene4.classList.add('hidden');
+      scratchProgress.style.width = '0%';
+      scratchPercentText.textContent = 'ขูดไปแล้ว 0%';
+
+      const w = scratchCanvas.width;
+      const h = scratchCanvas.height;
+
+      sCtx.globalCompositeOperation = 'source-over';
+      sCtx.clearRect(0, 0, w, h);
+
+      // พื้นหลังสีฟ้าอ่อนพาสเทลแบบมีกลิตเตอร์เมฆ
+      const grad = sCtx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, '#A8DCFF');
+      grad.addColorStop(0.55, '#89CFF0');
+      grad.addColorStop(1, '#CFEBFF');
+      sCtx.fillStyle = grad;
+      sCtx.fillRect(0, 0, w, h);
+
+      // จุดกลิตเตอร์ขาว-ชมพูอ่อน
+      for (let i = 0; i < 36; i++) {
+        sCtx.fillStyle = i % 3 === 0 ? 'rgba(255,182,193,0.65)' : 'rgba(255,255,255,0.6)';
+        sCtx.beginPath();
+        sCtx.arc(Math.random() * w, Math.random() * h, 1.5 + Math.random() * 2.5, 0, Math.PI * 2);
+        sCtx.fill();
+      }
+
+      // วาดกรอบหัวใจสีขาวด้านบน
+      sCtx.save();
+      sCtx.translate(w / 2, h / 2 - 12);
+      sCtx.strokeStyle = 'rgba(255,255,255,0.92)';
+      sCtx.lineWidth = 4;
+      sCtx.beginPath();
+      sCtx.moveTo(0, 50);
+      sCtx.bezierCurveTo(-82, -6, -74, -64, 0, -24);
+      sCtx.bezierCurveTo(74, -64, 82, -6, 0, 50);
+      sCtx.closePath();
+      sCtx.stroke();
+      sCtx.restore();
+
+      // ข้อความแนะนำบนชั้นขูด
+      sCtx.fillStyle = '#FFFFFF';
+      sCtx.font = '700 17px Mali, sans-serif';
+      sCtx.textAlign = 'center';
+      sCtx.fillText('ลากนิ้วขูดตรงนี้นะ', w / 2, h / 2 + 4);
+      sCtx.font = '500 12px Mali, sans-serif';
+      sCtx.fillText('☁️ ขูดให้ทั่วหัวใจเลย ☁️', w / 2, h / 2 + 28);
+    }
+
+    function getScratchPos(e) {
+      const rect = scratchCanvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: ((clientX - rect.left) / rect.width) * scratchCanvas.width,
+        y: ((clientY - rect.top) / rect.height) * scratchCanvas.height
+      };
+    }
+
+    function scratchAt(e) {
+      if (!isScratching || heartRevealed) return;
+      if (e.cancelable) e.preventDefault();
+      const pos = getScratchPos(e);
+
+      sCtx.globalCompositeOperation = 'destination-out';
+      sCtx.beginPath();
+      sCtx.arc(pos.x, pos.y, 26, 0, Math.PI * 2);
+      sCtx.fill();
+
+      playScratchTick();
+      checkScratchPercent();
+    }
+
+    function checkScratchPercent() {
+      const imgData = sCtx.getImageData(0, 0, scratchCanvas.width, scratchCanvas.height).data;
+      let transparent = 0;
+      const total = imgData.length / 4;
+      for (let i = 3; i < imgData.length; i += 16) {
+        if (imgData[i] < 128) transparent++;
+      }
+      const percent = Math.min(100, Math.round((transparent / (total / 4)) * 100));
+      scratchProgress.style.width = percent + '%';
+      scratchPercentText.textContent = `ขูดไปแล้ว ${percent}%`;
+
+      if (percent >= 45 && !heartRevealed) {
+        heartRevealed = true;
+        sCtx.clearRect(0, 0, scratchCanvas.width, scratchCanvas.height);
+        scratchProgress.style.width = '100%';
+        scratchPercentText.textContent = 'เฉลยแล้ว! 🩵';
+        btnToScene4.classList.remove('hidden');
+        playSuccessChime();
+        spawnConfettiBurst(60);
+      }
+    }
+
+    scratchCanvas.addEventListener('mousedown', (e) => { isScratching = true; scratchAt(e); });
+    window.addEventListener('mouseup', () => { isScratching = false; });
+    scratchCanvas.addEventListener('mousemove', scratchAt);
+
+    scratchCanvas.addEventListener('touchstart', (e) => { isScratching = true; scratchAt(e); }, { passive: false });
+    scratchCanvas.addEventListener('touchmove', scratchAt, { passive: false });
+    window.addEventListener('touchend', () => { isScratching = false; });
+
+    btnToScene4.addEventListener('click', () => {
+      playClickSound();
+      goToScene(3);
+    });
+
+    /* =========================================
+       8) ฉากที่ 4: กดดูความในใจฟุจิสิ
+       ========================================= */
+    const btnPopper = document.getElementById('btnPopper');
+    const popperStage = document.getElementById('popperStage');
+    const letterStage = document.getElementById('letterStage');
+    const btnReplay = document.getElementById('btnReplay');
+
+    btnPopper.addEventListener('click', () => {
+      playPopSound();
+      spawnConfettiBurst(130);
+      setTimeout(() => spawnFirework(window.innerWidth * 0.28, window.innerHeight * 0.24), 200);
+      setTimeout(() => spawnFirework(window.innerWidth * 0.72, window.innerHeight * 0.26), 420);
+
+      popperStage.classList.add('hidden');
+      letterStage.classList.remove('hidden');
+      letterStage.classList.add('flex');
+    });
+
+    btnReplay.addEventListener('click', () => {
+      playClickSound();
+      madClickCount = 0;
+      pleadMessage.textContent = 'ขอโทษที่ผ่านมา ทำให้กอญ่าเสียใจตลอด แต่เค้าสัญญาถ้าให้โอกาสเค้า จะทำให้ดีที่สุดเท่าที่คนๆนึงจะทำได้';
+      btnForgive.style.transform = 'scale(1)';
+      btnStillMad.style.transform = 'translate(0, 0) scale(1)';
+
+      calendarFlipped = false;
+      calendarInner.classList.remove('flipped');
+      calTitle.textContent = 'มีอะไรอยากให้ดู...';
+      calSubtitle.textContent = 'แตะที่ปฏิทินเพื่อเปลี่ยนเป็นปีใหม่เลยนะ';
+      btnFlipHint.classList.remove('hidden');
+      btnToScene3.classList.add('hidden');
+
+      popperStage.classList.remove('hidden');
+      letterStage.classList.add('hidden');
+      letterStage.classList.remove('flex');
+
+      goToScene(0);
+    });
+
+    /* =========================================
+       9) ระบบแตะเพื่อเลือกรูปจริงมาดูในกรอบโพลารอยด์ (Preview)
+       ========================================= */
+    function setupPolaroidUpload(inputId, imgId) {
+      const input = document.getElementById(inputId);
+      const img = document.getElementById(imgId);
+      if (!input || !img) return;
+
+      input.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          img.src = ev.target.result;
+          playClickSound();
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    setupPolaroidUpload('uploadPhoto1', 'previewPhoto1');
+    setupPolaroidUpload('uploadPhoto2', 'previewPhoto2');
+    setupPolaroidUpload('uploadPhoto3', 'previewPhoto3');
+  </script>
+</body>
+</html>
